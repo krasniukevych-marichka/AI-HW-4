@@ -87,5 +87,14 @@ date: 2026-12-10
 
 ## Final model and run instructions
 
+**Модель:** Gemma-3-4B-it + LoRA v2 — [huggingface.co/USER/gemma-3-4b-it-ukr-math5-tool-lora](https://huggingface.co/USER/gemma-3-4b-it-ukr-math5-tool-lora). Попередня версія (v1) доступна в історії комітів репозиторію.
+
+**Інференс:** короткий промпт -> модель пише план і Python-код → код виконується з `Fraction`, `Decimal`, `gcd`, `lcm`, `round_half_up` -> значення `answer` приводиться до канонічного формату. Для кожної задачі: greedy-відповідь + 4 семпли (temperature 0.7), обирається найчастіша валідна відповідь.
+
+**Як відтворити** (Kaggle, GPU T4 x2, Internet On, секрет `HF_TOKEN` з доступом до google/gemma-3-4b-it):
+
+Для відтворення достатньо лише `selfconsistency_v2.ipynb`. Адаптер можна завантажити з Hugging Face.
+
+
 
 
